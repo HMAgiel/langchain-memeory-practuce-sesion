@@ -1,0 +1,6 @@
+langchain
+langchain-openai
+typing
+langgraph
+python-dotenv
+openai
