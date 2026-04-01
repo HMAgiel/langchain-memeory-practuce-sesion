@@ -7,6 +7,3 @@ class State(TypedDict):
     # Sehingga setiap node yang return messages akan ditambahkan, bukan menimpa
     messages: Annotated[list, add_messages]
     history: list
-
-print("✅ State berhasil didefinisikan")
-print("   Fields:", list(State.__annotations__.keys()))

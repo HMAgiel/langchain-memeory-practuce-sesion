@@ -1,15 +1,3 @@
-import sys
-import os
-
-# Get the absolute path of the directory one level up (the langga folder)
-current_dir = os.path.dirname(os.path.abspath(__file__))
-parent_dir = os.path.abspath(os.path.join(current_dir, '..'))
-
-# Add it to Python's search path
-if parent_dir not in sys.path:
-    sys.path.insert(0, parent_dir)
-
-
 from langgraph.graph import StateGraph, START, END
 from graph.nodes import filter_agent, product_agent, promo_agent, basic_agent, classify_flow
 from graph.graph import State
@@ -38,5 +26,3 @@ workflow.add_edge("basic_agent",   END)
 
 # 6. Compile!
 graph_app = workflow.compile()
-
-print("✅ Graph berhasil di-compile!")

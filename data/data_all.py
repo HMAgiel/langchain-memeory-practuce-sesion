@@ -34,7 +34,3 @@ Berikut ini list promo beserta detail keterangannya:
 * Sabtu   : Gratis ongkir untuk pembelian di atas Rp75.000!
 * Minggu  : Discount 20% untuk semua produk!
 """
-
-print("✅ Data produk dan promo siap!")
-print(f"   Produk: {len(PRODUCTS.strip().splitlines())} baris")
-print(f"   Promo : {len(PROMOS.strip().splitlines())} baris")

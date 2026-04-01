@@ -2,6 +2,7 @@ from model.model_ai import llm
 from typing import Literal
 from graph.graph import State
 from langgraph.prebuilt import create_react_agent
+from langchain_core.messages import HumanMessage
 from data.data_all import PRODUCTS, PROMOS
 from tools.date import datetime_info 
 
@@ -31,8 +32,6 @@ question: {question}"""
     response = llm.invoke(prompt)
     return {"messages": [response]}
 
-print("✅ filter_agent node siap")
-
 def product_agent(state: State):
     """
     Node ini menjawab pertanyaan seputar produk toko.
@@ -54,8 +53,6 @@ question: {question}"""
     response = llm.invoke(prompt)
     return {"messages": [response]}
 
-print("✅ product_agent node siap")
-
 def promo_agent(state: State):
     """
     Node ini menjawab pertanyaan seputar promo toko.
@@ -72,11 +69,14 @@ Gunakan chat history untuk menangkap konteks percakapan.
 chat history: {history}
 question: {question}"""
     tools = [datetime_info]
-    agent = create_react_agent(llm, tools)
-    response = agent.invoke(prompt)
-    return {"messages": [response]}
+    agent = create_react_agent(
+        llm, 
+        tools,
+        prompt=prompt)
+    inputs = {"messages": state["messages"]}
+    response = agent.invoke(inputs)
+    return {"messages": response["messages"]}
 
-print("✅ promo_agent node siap")
 
 def basic_agent(state: State):
     """
@@ -96,13 +96,6 @@ question: {question}"""
     response = llm.invoke(prompt)
     return {"messages": [response]}
 
-print("✅ basic_agent node siap")
-print("\n📋 Summary nodes yang tersedia:")
-print("   1. filter_agent  → mengklasifikasi intent")
-print("   2. product_agent → menjawab tentang produk")
-print("   3. promo_agent   → menjawab tentang promo")
-print("   4. basic_agent   → menjawab pertanyaan umum")
-
 
 def classify_flow(state: State) -> Literal["product_agent", "promo_agent", "basic_agent"]:
     """
@@ -112,13 +105,9 @@ def classify_flow(state: State) -> Literal["product_agent", "promo_agent", "basi
     # Ambil output TERAKHIR dari filter_agent
     classification = state["messages"][-1].content.strip().lower()
 
-    print(f"   🔀 Routing ke: '{classification}'")
-
     if classification == "product":
         return "product_agent"
     elif classification == "promo":
         return "promo_agent"
     else:
         return "basic_agent"
-
-print("✅ classify_flow routing function siap")
